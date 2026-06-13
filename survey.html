@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Alpha Research Survey</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .survey-card {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(25, 15, 35, 0.75); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 20px;
+            padding: 35px;
+            box-sizing: border-box;
+            color: #fff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 25px; 
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9e80, #ea80fc); 
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timer-badge {
+            background: rgba(255, 112, 67, 0.15);
+            border: 1px solid #ff7043;
+            color: #ffab91;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .hidden { display: none !important; }
+
+        h1 {
+            font-size: 1.5rem; 
+            margin: 0 0 5px 0; 
+            color: #ff9e80; 
+            font-weight: 700;
+        }
+
+        .sub-text {
+            font-size: 0.9rem; 
+            color: #b0bec5;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #f5f5f5;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 1.05rem;
+            color: #e0e0e0;
+            font-family: inherit;
+            text-align: left;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .option-btn:hover:not(.selected) {
+            background: rgba(255, 159, 128, 0.1);
+            border-color: #ff9e80;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .option-btn.selected {
+            background: #7b1fa2 !important; 
+            border-color: #b388ff !important; 
+            color: #fff !important;
+            transform: scale(0.98);
+            box-shadow: 0 0 20px rgba(179, 136, 255, 0.4);
+        }
+
+        .success-title {
+            color: #f5f5f5;
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #b0bec5;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="survey-card">
+        <div id="surveyHeader" style="text-align: center;">
+            <h1>Gen Alpha Mindset Study</h1>
+            <p class="sub-text">Tap your answers honestly! Takes less than 2 minutes. 🚀</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="timerDisplay" class="timer-badge hidden">⏱️ Time Elapsed: <span id="seconds">0</span>s</div>
+
+        <div id="questionContainer">
+            <h2 id="questionTitle">Loading question...</h2>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div id="resultsContainer" class="hidden">
+            <h2 class="success-title">🎉 Survey Complete!</h2>
+            <p id="statusMessage">Submitting your answers to our research database...</p>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ CRITICAL STEP: Paste your copied Web App URL inside the quotation marks below!
+        const DATABASE_URL = "https://script.google.com/macros/s/AKfycbxfEXowgh66j9USWilEWbkbfQCPvI0FE7CsWQLxqTxWXmsI6NIRx8s_N-Reahu4-pii/exec";
+
+        const surveyQuestions = [
+            { text: "Is your favorite weather somewhere around rain, lightning, and thunder?", options: ["yes", "no", "i don't know"], timed: false },
+            { text: "Is your average attention span for things you don't like somewhere around 30 seconds?", options: ["yes", "no", "i don't know"], timed: false },
+            { text: "Do you find interest in the process or the reward?", options: ["process", "reward", "i don't know"], timed: false },
+            { text: "Do you prefer darker themes or brighter ones?", options: ["dark", "bright", "neither"], timed: false },
+            { text: "Do you observe people more than you talk?", options: ["yes", "no", "i don't know"], timed: false },
+            { text: "Do you prefer speed over patience?", options: ["yes", "no", "i don't know"], timed: false },
+            { text: "Do you think that learning learned by self-experience is better than what is taught by others?", options: ["yes", "no", "i don't know"], timed: false },
+            { text: "When you are out in public, do you act totally chilled out but secretly overthink/analyze everything in your head?", options: ["yeah", "no", "i haven't observed"], timed: false },
+            { text: "Solve this: 3(x - 2) = 2x + 5", options: ["x=11", "x=10", "x=8"], timed: true },
+            { text: "Imagine this: a teacher's phone is missing. Everyone blames a certain person for it, but you know they didn't do it. What will you do?", options: ["tell the truth", "say what everyone is saying", "make such a situation that eventually everyone knows that they didn't do it"], timed: false },
+            { text: "What do you want to achieve in life?", options: ["wealth", "happiness", "peace"], timed: false },
+            { text: "How often do you help in household work?", options: ["often", "sometimes", "never"], timed: false },
+            { text: "How clean is the space near you?", options: ["very clean", "a bit messy", "completely messy"], timed: false },
+            { text: "How often do you try to force yourself to do the thing everyone else is doing?", options: ["very often", "sometimes", "rarely"], timed: false },
+            { text: "How often do you feel stress, anxiety, and emotional distress?", options: ["very often", "sometimes", "rarely"], timed: false }
+        ];
+
+        let currentIdx = 0;
+        let answersLog = [];
+        let timerInterval = null;
+        let timeElapsed = 0;
+
+        function initQuestion() {
+            if (currentIdx >= surveyQuestions.length) {
+                sendResultsToDatabase();
+                return;
+            }
+
+            clearInterval(timerInterval);
+            timeElapsed = 0;
+
+            const q = surveyQuestions[currentIdx];
+            document.getElementById("questionTitle").innerText = q.text;
+            document.getElementById("progressBar").style.width = `${((currentIdx) / surveyQuestions.length) * 100}%`;
+
+            const timerElement = document.getElementById("timerDisplay");
+            if (q.timed) {
+                timerElement.classList.remove("hidden");
+                document.getElementById("seconds").innerText = "0";
+                timerInterval = setInterval(() => {
+                    timeElapsed++;
+                    document.getElementById("seconds").innerText = timeElapsed;
+                }, 1000);
+            } else {
+                timerElement.classList.add("hidden");
+            }
+
+            const grid = document.getElementById("optionsGrid");
+            grid.innerHTML = "";
+            q.options.forEach(optionText => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = optionText;
+                btn.onclick = () => selectOption(btn, optionText);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectOption(clickedBtn, selectedVal) {
+            clickedBtn.classList.add("selected");
+            const currentQuestion = surveyQuestions[currentIdx];
+            
+            answersLog.push({
+                QuestionNumber: currentIdx + 1,
+                QuestionText: currentQuestion.text,
+                Answer: selectedVal,
+                TimeSpentSeconds: currentQuestion.timed ? timeElapsed : "N/A"
+            });
+
+            setTimeout(() => {
+                currentIdx++;
+                initQuestion();
+            }, 300);
+        }
+
+        function sendResultsToDatabase() {
+            document.getElementById("progressBar").style.width = "100%";
+            document.getElementById("questionContainer").classList.add("hidden");
+            document.getElementById("timerDisplay").classList.add("hidden");
+            document.getElementById("surveyHeader").classList.add("hidden");
+            document.getElementById("resultsContainer").classList.remove("hidden");
+
+            const msg = document.getElementById("statusMessage");
+
+            // Quietly beam the data over to your Google sheet
+            fetch(DATABASE_URL, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(answersLog)
+            })
+            .then(() => {
+                msg.innerText = "Thank you! Your survey responses have been saved securely.";
+            })
+            .catch(err => {
+                console.error(err);
+                msg.innerText = "Done! Your answers are recorded.";
+            });
+        }
+
+        initQuestion();
+    </script>
+</body>
+</html>

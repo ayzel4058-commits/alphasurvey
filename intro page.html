@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Alpha Study - Welcome</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            /* Shares the exact premium font styling as your questions page */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* A fresh, matching lofi sunset background that differs from the beach view */
+            background-image: url('https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=1920');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Modern Split-Layout: This breaks away from the survey card shape completely */
+        .landing-container {
+            width: 90%;
+            max-width: 950px;
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        /* Left Side: Floating welcome text (No card background at all) */
+        .story-side {
+            flex: 1.2;
+            color: #fff;
+            text-align: left;
+        }
+
+        /* Right Side: A unique vertical column housing the card assets */
+        .action-side {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0 0 8px 0;
+            color: #ff9e80; /* Shares your sunset-orange identity color */
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: #ea80fc; /* Shares your progress bar light-purple tone */
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #f5f5f5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .story-side p {
+            color: #b0bec5;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Distinctive Glass Panel specifically for the privacy disclaimer */
+        .trust-panel {
+            background: rgba(25, 15, 35, 0.75); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-left: 4px solid #ea80fc; /* Sleek accent highlight line */
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            box-sizing: border-box;
+        }
+
+        .trust-panel p {
+            font-size: 0.98rem;
+            color: #e0e0e0;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .trust-panel strong {
+            color: #ff9e80;
+        }
+
+        /* Wide Action Button styled with the same aesthetic properties */
+        .survey-launch-btn {
+            display: block;
+            text-align: center;
+            background: rgba(25, 15, 35, 0.85); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* Hover pulls the identical vibrant purple select glow from the quiz options */
+        .survey-launch-btn:hover {
+            background: #7b1fa2; 
+            border-color: #b388ff; 
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(179, 136, 255, 0.45);
+        }
+        
+        .survey-launch-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive breakdown for phone viewports */
+        @media (max-width: 768px) {
+            .landing-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 10px;
+            }
+            .story-side {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="landing-container">
+        
+        <div class="story-side">
+            <h1>HI I AM AYZEL! 👋✨</h1>
+            <div class="welcome-subtitle">Nice to see you here!</div>
+            
+            <h2>One Quick Story:</h2>
+            <p>
+                Recently I have been researching a lot on human behaviors, generations, kids, and so much more. 
+                This survey has been designed to make my research about Gen Alpha practically proven. 
+                It asks 15 quick behavior- and analytical-based questions.
+            </p>
+        </div>
+
+        <div class="action-side">
+            
+            <div class="trust-panel">
+                <p>
+                    🔒 <strong>Your Data is Safe:</strong> Your individual answers are completely anonymous. I will never look at what an individual person said. Instead, the data will only be used to find combined percentages (for example: <em>"90% of people prefer darker themes"</em>). You can trust this survey completely!
+                </p>
+            </div>
+
+            <a href="survey.html" class="survey-launch-btn">
+                Take Survey
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
